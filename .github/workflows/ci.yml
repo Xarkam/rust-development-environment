@@ -1,0 +1,146 @@
+name: Environment validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_install:
+        description: Run real Cargo tool installation and repeat-run checks (without VS Code extensions)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate Unix reference files and installer syntax
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            shasum -a 256 -c SHA256SUMS
+          else
+            sha256sum -c SHA256SUMS
+          fi
+          for script in scripts/install-{unix,linux,macos}.sh; do
+            bash -n "$script"
+          done
+      - name: Validate Windows reference files and installer syntax
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($line in Get-Content SHA256SUMS) {
+            if ($line -notmatch '^([a-f0-9]{64})  (.+)$') { throw "Invalid checksum: $line" }
+            $expected = $Matches[1]
+            $path = $Matches[2]
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) { throw "Checksum mismatch: $path" }
+          }
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'scripts/install-windows.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { throw ($errors | Out-String) }
+      - name: Unix plan and conflict protection
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=scripts/install-linux.sh
+          if [[ "$RUNNER_OS" == macOS ]]; then script=scripts/install-macos.sh; fi
+          project=$(mktemp -d)
+          trap 'rm -rf -- "$project"' EXIT
+          touch "$project/Cargo.toml"
+          bash "$script" --plan --project "$project"
+          test ! -e "$project/.vscode"
+          mkdir "$project/.vscode"
+          for file in settings.json tasks.json launch.json; do
+            printf '%s\n' '{"custom":true}' > "$project/.vscode/$file"
+            if bash "$script" --plan --project "$project"; then
+              echo "Conflicting configuration was accepted: $file" >&2
+              exit 1
+            fi
+            test "$(cat "$project/.vscode/$file")" = '{"custom":true}'
+            rm "$project/.vscode/$file"
+            cp "templates/.vscode/$file" "$project/.vscode/$file"
+          done
+          bash "$script" --plan --project "$project"
+          for file in settings.json tasks.json launch.json; do
+            cmp "templates/.vscode/$file" "$project/.vscode/$file"
+          done
+      - name: Windows plan and conflict protection
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $project = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
+          New-Item -ItemType Directory $project | Out-Null
+          try {
+            New-Item -ItemType File (Join-Path $project 'Cargo.toml') | Out-Null
+            & ./scripts/install-windows.ps1 -Plan -Project $project
+            if (Test-Path "$project/.vscode") { throw 'Plan wrote configuration' }
+            New-Item -ItemType Directory "$project/.vscode" | Out-Null
+            foreach ($file in 'settings.json', 'tasks.json', 'launch.json') {
+              $path = Join-Path "$project/.vscode" $file
+              Set-Content -LiteralPath $path '{"custom":true}'
+              $hash = (Get-FileHash -LiteralPath $path).Hash
+              $rejected = $false
+              try { & ./scripts/install-windows.ps1 -Plan -Project $project } catch { $rejected = $true }
+              if (-not $rejected) { throw "Conflicting configuration was accepted: $file" }
+              if ((Get-FileHash -LiteralPath $path).Hash -ne $hash) { throw "Configuration changed: $file" }
+              Remove-Item -LiteralPath $path
+              Copy-Item -LiteralPath "templates/.vscode/$file" -Destination $path
+            }
+            & ./scripts/install-windows.ps1 -Plan -Project $project
+            foreach ($file in 'settings.json', 'tasks.json', 'launch.json') {
+              if ((Get-FileHash "templates/.vscode/$file").Hash -ne (Get-FileHash "$project/.vscode/$file").Hash) { throw "Configuration changed: $file" }
+            }
+          } finally { Remove-Item -LiteralPath $project -Recurse -Force }
+      - name: Real Unix installation and repeat run
+        if: runner.os != 'Windows' && github.event_name == 'workflow_dispatch' && inputs.full_install
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=scripts/install-linux.sh
+          if [[ "$RUNNER_OS" == macOS ]]; then script=scripts/install-macos.sh; fi
+          project=$(mktemp -d)
+          trap 'rm -rf -- "$project"' EXIT
+          touch "$project/Cargo.toml"
+          bash "$script" --skip-extensions --sync-versions --project "$project"
+          cargo +stable install --list > "$project/before"
+          bash "$script" --skip-extensions --project "$project"
+          cargo +stable install --list > "$project/after"
+          cmp "$project/before" "$project/after"
+          for file in settings.json tasks.json launch.json; do
+            cmp "templates/.vscode/$file" "$project/.vscode/$file"
+          done
+      - name: Real Windows installation and repeat run
+        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && inputs.full_install
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $project = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
+          New-Item -ItemType Directory $project | Out-Null
+          try {
+            New-Item -ItemType File (Join-Path $project 'Cargo.toml') | Out-Null
+            & ./scripts/install-windows.ps1 -SkipExtensions -SyncVersions -Project $project
+            $before = @(cargo +stable install --list)
+            if ($LASTEXITCODE -ne 0) { throw 'Cargo inventory failed' }
+            & ./scripts/install-windows.ps1 -SkipExtensions -Project $project
+            $after = @(cargo +stable install --list)
+            if ($LASTEXITCODE -ne 0 -or (Compare-Object $before $after)) { throw 'Cargo inventory changed or failed' }
+            foreach ($file in 'settings.json', 'tasks.json', 'launch.json') {
+              if ((Get-FileHash "templates/.vscode/$file").Hash -ne (Get-FileHash "$project/.vscode/$file").Hash) { throw "Copy mismatch: $file" }
+            }
+          } finally { Remove-Item -LiteralPath $project -Recurse -Force }

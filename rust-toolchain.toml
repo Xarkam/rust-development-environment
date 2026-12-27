@@ -1,0 +1,5 @@
+# Reference channel, not pinned to a patch release: stable evolves with Rustup.
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy", "rust-src", "rust-docs", "llvm-tools-preview"]

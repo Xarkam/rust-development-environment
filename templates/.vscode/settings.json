@@ -1,0 +1,87 @@
+{
+    "window.zoomLevel": 1,
+    "editor.fontSize": 14,
+    "editor.fontFamily": "'JetBrains Mono', 'Droid Sans Mono', monospace",
+    "editor.fontLigatures": true,
+    "editor.fontWeight": "400",
+    "editor.lineHeight": 22,
+    "editor.letterSpacing": 0,
+    "editor.inlayHints.enabled": "on",
+    "editor.stickyScroll.enabled": true,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    "editor.guides.indentation": true,
+    "editor.semanticHighlighting.enabled": true,
+    "editor.codeLens": true,
+
+    "cSpell.language": "en,fr",
+    "cSpell.enabledFileTypes": {
+        "rust": true,
+        "markdown": true,
+        "toml": true,
+        "yaml": true,
+        "json": true,
+        "jsonc": true
+    },
+
+    "coverage-gutters.showGutterCoverage": false,
+    "coverage-gutters.showLineCoverage": true,
+    "coverage-gutters.showRulerCoverage": true,
+
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "editor.formatOnSave": true
+    },
+
+    "rust-analyzer.check.command": "clippy",
+    "rust-analyzer.check.allTargets": true,
+    "rust-analyzer.cargo.allTargets": true,
+    "rust-analyzer.cargo.buildScripts.enable": true,
+    "rust-analyzer.procMacro.enable": true,
+    "rust-analyzer.inlayHints.typeHints.enable": true,
+    "rust-analyzer.inlayHints.parameterHints.enable": true,
+    "rust-analyzer.inlayHints.chainingHints.enable": true,
+    "rust-analyzer.inlayHints.closureReturnTypeHints.enable": "always",
+    "rust-analyzer.inlayHints.lifetimeElisionHints.enable": "always",
+    "rust-analyzer.inlayHints.closureCaptureHints.enable": true,
+    "rust-analyzer.inlayHints.discriminantHints.enable": "always",
+    "rust-analyzer.check.extraArgs": [
+        "--target-dir",
+        ".rust-analyzer-cache"
+    ],
+    "rust-analyzer.cargo.buildScripts.overrideCommand": [
+        "cargo",
+        "check",
+        "--quiet",
+        "--workspace",
+        "--message-format=json",
+        "--all-targets",
+        "--keep-going",
+        "--target-dir",
+        ".rust-analyzer-cache"
+    ],
+
+    "debug.allowBreakpointsEverywhere": true,
+
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+
+    "files.trimTrailingWhitespace": true,
+    "files.watcherExclude": {
+        "**/target/**": true,
+        "**/.rust-analyzer-cache/**": true
+    },
+    "files.exclude": {
+        "**/target": true,
+        "**/.rust-analyzer-cache": true
+    },
+    "search.exclude": {
+        "**/target": true,
+        "**/.rust-analyzer-cache": true
+    },
+}

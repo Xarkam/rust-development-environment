@@ -1,0 +1,9 @@
+* text=auto
+# Preserve the exact bytes of reference configurations and inventories.
+templates/.vscode/* -text
+profiles/*.code-profile -text
+extensions.txt -text
+cargo-tools.txt -text
+
+*.sh text eol=lf
+*.ps1 text eol=lf

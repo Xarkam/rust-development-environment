@@ -1,0 +1,13 @@
+cargo-audit v0.23.0:
+    cargo-audit
+cargo-deny v0.22.3:
+    cargo-deny
+cargo-expand v1.0.131:
+    cargo-expand
+cargo-llvm-cov v0.9.4:
+    cargo-llvm-cov
+cargo-nextest v0.9.154:
+    cargo-nextest
+flamegraph v0.6.15:
+    cargo-flamegraph
+    flamegraph

@@ -1,0 +1,129 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Rust · Debug: Binary",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--locked",
+                    "--bin=${input:targetName}",
+                    "--package=${input:packageName}"
+                ],
+                "env": {
+                    "RUSTUP_TOOLCHAIN": "stable"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Rust · Debug: Release",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--release",
+                    "--locked",
+                    "--bin=${input:targetName}",
+                    "--package=${input:packageName}"
+                ],
+                "env": {
+                    "RUSTUP_TOOLCHAIN": "stable",
+                    "CARGO_PROFILE_RELEASE_DEBUG": "2"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Rust · Debug: Example",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--locked",
+                    "--example=${input:targetName}",
+                    "--package=${input:packageName}"
+                ],
+                "env": {
+                    "RUSTUP_TOOLCHAIN": "stable"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Rust · Debug: Unit Tests (library)",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--locked",
+                    "--package=${input:packageName}",
+                    "--lib"
+                ],
+                "env": {
+                    "RUSTUP_TOOLCHAIN": "stable"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Rust · Debug: Integration Tests",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--locked",
+                    "--test=${input:targetName}",
+                    "--package=${input:packageName}"
+                ],
+                "env": {
+                    "RUSTUP_TOOLCHAIN": "stable"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Rust · Debug: Attach Process",
+            "type": "lldb",
+            "request": "attach",
+            "pid": "${command:pickMyProcess}"
+        },
+        {
+            "name": "Rust · Debug: External Binary",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${input:binaryPath}",
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "packageName",
+            "type": "promptString",
+            "description": "Cargo package name (e.g. oxivanta-core)"
+        },
+        {
+            "id": "targetName",
+            "type": "promptString",
+            "description": "Cargo target name (binary, example or integration test)"
+        },
+        {
+            "id": "binaryPath",
+            "type": "promptString",
+            "description": "Path to executable",
+            "default": "${workspaceFolder}/target/debug/"
+        }
+    ]
+}

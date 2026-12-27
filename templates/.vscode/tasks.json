@@ -1,0 +1,462 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rust · Build: Debug",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "build",
+        "--workspace",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Build: Release",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "build",
+        "--workspace",
+        "--release",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "group": "build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Build: Check",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Build: Clean",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "clean"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Supprime les artefacts Cargo du dossier target."
+    },
+    {
+      "label": "Rust · Quality: Format",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "fmt",
+        "--all"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Quality: Format Check",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Quality: Clippy",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Tests: Nextest",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "nextest",
+        "run",
+        "--workspace",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Tests: Doc Tests",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "test",
+        "--workspace",
+        "--doc",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "group": "test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Coverage: LCOV",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "llvm-cov",
+        "nextest",
+        "--workspace",
+        "--locked",
+        "--lcov",
+        "--output-path",
+        "target/lcov.info"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Coverage: JSON",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "llvm-cov",
+        "nextest",
+        "--workspace",
+        "--locked",
+        "--json",
+        "--output-path",
+        "target/coverage.json"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Coverage: HTML",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "llvm-cov",
+        "nextest",
+        "--workspace",
+        "--locked",
+        "--html"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Security: Audit",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "audit"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Security: Deny",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "deny",
+        "check"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Documentation: Generate",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "doc",
+        "--workspace",
+        "--no-deps",
+        "--locked"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Documentation: Open",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "doc",
+        "--workspace",
+        "--no-deps",
+        "--locked",
+        "--open"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Inspection: Expand",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "expand",
+        "-p",
+        "${input:package}",
+        "--lib"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · LLVM: Size",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -eu; root=$(rustc +stable --print sysroot); host=$(rustc +stable -vV | sed -n \"s/^host: //p\"); exec \"$root/lib/rustlib/$host/bin/llvm-size\"  \"$1\"",
+        "llvm-task",
+        "${input:binary}"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference = \"Stop\"; $root = rustc +stable --print sysroot; $hostTriple = ((rustc +stable -vV | Select-String \"^host: \").Line -replace \"^host: \", \"\"); $tool = Join-Path $root \"lib/rustlib/$hostTriple/bin/llvm-size.exe\"; & $tool  $env:RUST_ANALYSIS_BINARY; exit $LASTEXITCODE"
+        ],
+        "options": {
+          "env": {
+            "RUST_ANALYSIS_BINARY": "${input:binary}"
+          },
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · LLVM: Symbols",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -eu; root=$(rustc +stable --print sysroot); host=$(rustc +stable -vV | sed -n \"s/^host: //p\"); exec \"$root/lib/rustlib/$host/bin/llvm-nm\" --print-size --size-sort --demangle \"$1\"",
+        "llvm-task",
+        "${input:binary}"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference = \"Stop\"; $root = rustc +stable --print sysroot; $hostTriple = ((rustc +stable -vV | Select-String \"^host: \").Line -replace \"^host: \", \"\"); $tool = Join-Path $root \"lib/rustlib/$hostTriple/bin/llvm-nm.exe\"; & $tool --print-size --size-sort --demangle $env:RUST_ANALYSIS_BINARY; exit $LASTEXITCODE"
+        ],
+        "options": {
+          "env": {
+            "RUST_ANALYSIS_BINARY": "${input:binary}"
+          },
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · LLVM: Disassembly",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -eu; root=$(rustc +stable --print sysroot); host=$(rustc +stable -vV | sed -n \"s/^host: //p\"); exec \"$root/lib/rustlib/$host/bin/llvm-objdump\" --disassemble --demangle \"$1\"",
+        "llvm-task",
+        "${input:binary}"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference = \"Stop\"; $root = rustc +stable --print sysroot; $hostTriple = ((rustc +stable -vV | Select-String \"^host: \").Line -replace \"^host: \", \"\"); $tool = Join-Path $root \"lib/rustlib/$hostTriple/bin/llvm-objdump.exe\"; & $tool --disassemble --demangle $env:RUST_ANALYSIS_BINARY; exit $LASTEXITCODE"
+        ],
+        "options": {
+          "env": {
+            "RUST_ANALYSIS_BINARY": "${input:binary}"
+          },
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · LLVM: Binary Information",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -eu; root=$(rustc +stable --print sysroot); host=$(rustc +stable -vV | sed -n \"s/^host: //p\"); exec \"$root/lib/rustlib/$host/bin/llvm-readobj\" --file-headers --sections \"$1\"",
+        "llvm-task",
+        "${input:binary}"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference = \"Stop\"; $root = rustc +stable --print sysroot; $hostTriple = ((rustc +stable -vV | Select-String \"^host: \").Line -replace \"^host: \", \"\"); $tool = Join-Path $root \"lib/rustlib/$hostTriple/bin/llvm-readobj.exe\"; & $tool --file-headers --sections $env:RUST_ANALYSIS_BINARY; exit $LASTEXITCODE"
+        ],
+        "options": {
+          "env": {
+            "RUST_ANALYSIS_BINARY": "${input:binary}"
+          },
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Rust · Profiling: Flamegraph",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "+stable",
+        "flamegraph",
+        "-p",
+        "${input:package}",
+        "--bin",
+        "${input:binName}",
+        "--freq",
+        "99",
+        "--output",
+        "flamegraph.svg"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "env": {
+          "CARGO_PROFILE_RELEASE_DEBUG": "2"
+        },
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "args": [
+          "+stable",
+          "flamegraph",
+          "-p",
+          "${input:package}",
+          "--bin",
+          "${input:binName}",
+          "--output",
+          "flamegraph.svg"
+        ]
+      },
+      "detail": "Le backend de profilage doit être disponible sur le système."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "type": "promptString",
+      "description": "Nom du package Cargo"
+    },
+    {
+      "id": "binName",
+      "type": "promptString",
+      "description": "Nom de la cible binaire Cargo"
+    },
+    {
+      "id": "binary",
+      "type": "promptString",
+      "description": "Chemin du binaire à analyser, relatif au workspace"
+    }
+  ]
+}

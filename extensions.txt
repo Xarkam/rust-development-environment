@@ -1,0 +1,16 @@
+aaron-bond.better-comments@3.2.0
+davidanson.vscode-markdownlint@0.63.1
+editorconfig.editorconfig@0.18.2
+fanaticpythoner.better-todo-tree@1.3.4
+fill-labs.dependi@1.20.2
+github.vscode-github-actions@0.32.3
+pkief.material-icon-theme@5.41.0
+redhat.vscode-yaml@2.0.0
+rust-lang.rust-analyzer@0.3.3162
+ryanluker.vscode-coverage-gutters@2.15.0
+streetsidesoftware.code-spell-checker@4.10.0
+streetsidesoftware.code-spell-checker-french@1.0.3
+tamasfe.even-better-toml@0.21.2
+usernamehw.errorlens@3.30.0
+vadimcn.vscode-lldb@1.12.3
+yzhang.markdown-all-in-one@3.6.3

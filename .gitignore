@@ -1,0 +1,12 @@
+/target/
+.rust-analyzer-cache/
+perf.data*
+flamegraph.svg
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.code-workspace
+.DS_Store
+Thumbs.db
